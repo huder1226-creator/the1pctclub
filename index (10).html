@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="The 1% Club — Монголын #1 Онлайн Бизнес Community. 750+ гишүүн. 30 хоногт анхны орлого.">
+<title>The 1% Club — Монголын #1 Онлайн Бизнес Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   ROOT VARIABLES
+============================================ */
+:root {
+  --bg: #000000;
+  --bg2: #080808;
+  --bg3: #111111;
+  --bg4: #0d0d0d;
+  --gold: #c9a84c;
+  --gold-light: #e2c06a;
+  --gold-dim: rgba(201,168,76,0.12);
+  --gold-border: rgba(201,168,76,0.25);
+  --gold-glow: rgba(201,168,76,0.08);
+  --white: #ffffff;
+  --white2: #edeae4;
+  --white3: #c0b8b0;
+  --muted: #787068;
+  --red: #e03030;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --radius: 4px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--white2);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* ============================================
+   FILM GRAIN OVERLAY
+============================================ */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: grain 0.4s steps(2) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0,0); }
+  25% { transform: translate(-2px,1px); }
+  50% { transform: translate(2px,-1px); }
+  75% { transform: translate(-1px,2px); }
+}
+
+/* ============================================
+   UTILITY
+============================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  padding: 5px 14px;
+  margin-bottom: 28px;
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gold-text { color: var(--gold); }
+.gold-italic { color: var(--gold); font-style: italic; }
+
+/* ============================================
+   ANNOUNCEMENT BAR
+============================================ */
+#announcement-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #050505;
+  border-bottom: 1px solid var(--gold-border);
+  padding: 9px 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--white3);
+}
+#announcement-bar .pulse-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-right: 8px;
+  position: relative;
+  top: -1px;
+  animation: pulse-red 1.8s ease-in-out infinite;
+}
+#announcement-bar .bar-gold { color: var(--gold); font-weight: 600; }
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224,48,48,0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(224,48,48,0); }
+}
+
+/* ============================================
+   NAVIGATION
+============================================ */
+#navbar {
+  position: fixed;
+  top: 36px; left: 0; right: 0;
+  z-index: 999;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), padding var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(4,4,4,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 12px 40px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-badge {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.nav-name {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white2);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #000;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  transition: background var(--transition), transform var(--transition);
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ============================================
+   HERO SECTION
+============================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  overflow: hidden;
+}
+#hero-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+.hero-grid-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-radial {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.05) 0%, transparent 70%);
+}
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  padding: 0 40px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold-border);
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 9vw, 108px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.4s forwards;
+}
+.hero-headline .line2 {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--white3);
+  line-height: 1.75;
+  max-width: 620px;
+  margin: 0 auto 36px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.6s forwards;
+}
+.hero-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.75s forwards;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white3);
+}
+.trust-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.hero-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.9s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: #000;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 18px 44px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+.btn-primary span { position: relative; z-index: 1; }
+.hero-secondary {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.hero-secondary:hover { color: var(--gold); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   STATS BAR
+============================================ */
+#stats-bar {
+  background: var(--bg2);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 36px 30px;
+  text-align: center;
+  border-right: 1px solid var(--gold-border);
+  position: relative;
+  transition: background var(--transition);
+  cursor: default;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.stat-item:hover { background: var(--gold-dim); }
+.stat-item:hover::after { width: 60%; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PROBLEM SECTION
+============================================ */
+#problem {
+  padding: 120px 0;
+  background: var(--bg);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--white);
+}
+.section-title em { color: var(--gold); font-style: italic; }
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--gold-border);
+  border: 1px solid var(--gold-border);
+}
+.pain-card {
+  background: var(--bg2);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition);
+}
+.pain-card:hover { background: #0d0d0d; }
+.pain-num {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.08);
+  line-height: 1;
+  position: absolute;
+  top: -10px; right: 12px;
+  pointer-events: none;
+}
+.pain-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.pain-card:hover::after { width: 100%; }
+.pain-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.3;
+  position: relative;
+}
+.pain-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+  position: relative;
+}
+
+/* ============================================
+   COMPARISON SECTION
+============================================ */
+#comparison {
+  padding: 120px 0;
+  background: var(--bg2);
+}
+.comparison-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--gold-border);
+}
+.comp-panel {
+  padding: 52px 48px;
+}
+.comp-bad { background: #080808; }
+.comp-good {
+  background: #0a0a08;
+  border: 1px solid var(--gold-border);
+  box-shadow: inset 0 0 80px rgba(201,168,76,0.04);
+}
+.comp-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gold-border);
+}
+.comp-bad .comp-label { color: var(--muted); }
+.comp-good .comp-label { color: var(--gold); }
+.comp-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.comp-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.comp-bad .comp-list li { color: var(--muted); }
+.comp-good .comp-list li { color: var(--white2); }
+.comp-icon {
+  font-size: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  font-style: normal;
+}
+.comp-bad .comp-icon { color: #555; }
+.comp-good .comp-icon { color: var(--gold); }
+
+/* ============================================
+   HOW IT WORKS
+============================================ */
+#how {
+  padding: 120px 0;
+  background: var(--bg);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gold-border);
+  margin-top: 0;
+}
+.step-card {
+  background: var(--bg2);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition);
+}
+.step-card:hover { background: #0c0c0c; }
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+.step-bg-num {
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.05);
+  line-height: 1;
+  position: absolute;
+  bottom: -20px; right: -10px;
+  pointer-events: none;
+}
+.step-timing {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.step-icon { font-size: 28px; margin-bottom: 16px; }
+.step-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+.step-body {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  position: relative;
+}
+
+/* ============================================
+   WHAT YOU GET
+============================================ */
+#features {
+  padding: 120px 0;
+  background: var(--bg2);
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--gold-border);
+}
+.feature-card {
+  background: var(--bg3);
+  padding: 44px 36px;
+  transition: background var(--transition);
+  position: relative;
+}
+.feature-card:hover { background: #0e0e0e; }
+.feature-card:hover .feature-icon { transform: scale(1.1); }
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+  display: block;
+  transition: transform var(--transition);
+}
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.feature-body {
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ============================================
+   AFFILIATE COMMISSION
+============================================ */
+#affiliate {
+  padding: 120px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#affiliate::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.affiliate-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+.affiliate-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.affiliate-title em { color: var(--gold); font-style: italic; }
+.affiliate-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--white3);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+.affiliate-mini-stats {
+  display: flex;
+  gap: 36px;
+}
+.mini-stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--gold);
+}
+.mini-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+.affiliate-big {
+  text-align: center;
+  position: relative;
+}
+.big-pct {
+  font-family: var(--font-display);
+  font-size: clamp(100px, 14vw, 160px);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+}
+.big-pct::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 1px solid var(--gold-border);
+  border-radius: 50%;
+}
+.big-pct-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.affiliate-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--gold-border);
+  margin-top: 60px;
+  border: 1px solid var(--gold-border);
+}
+.aff-stat {
+  background: var(--bg2);
+  padding: 24px 20px;
+  text-align: center;
+}
+.aff-stat-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold);
+  display: block;
+}
+.aff-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================
+   TESTIMONIALS
+============================================ */
+#testimonials {
+  padding: 120px 0;
+  background: var(--bg2);
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--gold-border);
+}
+.testi-card {
+  background: var(--bg3);
+  padding: 44px 36px;
+  position: relative;
+  transition: background var(--transition);
+}
+.testi-card:hover { background: #0e0e0e; }
+.testi-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+.testi-amount {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.testi-quote {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--white3);
+  line-height: 1.75;
+  font-style: italic;
+  border-left: 2px solid var(--gold-border);
+  padding-left: 16px;
+  margin-bottom: 24px;
+}
+.testi-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white2);
+}
+.testi-city {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   VIP SECTION
+============================================ */
+#vip {
+  padding: 100px 0;
+  background: #050505;
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+}
+.vip-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.vip-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.vip-title em { color: var(--gold); font-style: italic; }
+.vip-urgency {
+  display: inline-block;
+  background: rgba(224,48,48,0.1);
+  border: 1px solid rgba(224,48,48,0.3);
+  color: #ff6b6b;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 22px;
+  margin-bottom: 36px;
+  letter-spacing: 0.03em;
+}
+.countdown-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+.countdown-block {
+  text-align: center;
+  background: var(--bg2);
+  border: 1px solid var(--gold-border);
+  padding: 16px 24px;
+  min-width: 80px;
+}
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.countdown-unit {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.countdown-sep {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold-border);
+  margin-bottom: 20px;
+}
+.vip-benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 44px;
+  text-align: left;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.vip-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--white2);
+}
+.vip-check {
+  color: var(--gold);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.price-box {
+  background: var(--bg2);
+  border: 1px solid var(--gold-border);
+  padding: 32px 40px;
+  margin-bottom: 36px;
+  display: inline-block;
+  min-width: 360px;
+}
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  font-size: 14px;
+}
+.price-row:last-child { border-bottom: none; padding-bottom: 0; }
+.price-row:first-child { padding-top: 0; }
+.price-label { color: var(--muted); }
+.price-value { color: var(--white2); font-weight: 500; }
+.price-value s { opacity: 0.5; }
+.price-value.highlight {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 400;
+}
+.price-value.green { color: #4caf7d; }
+
+/* ============================================
+   FAQ SECTION
+============================================ */
+#faq {
+  padding: 120px 0;
+  background: var(--bg);
+}
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--gold-border);
+  border: 1px solid var(--gold-border);
+}
+.faq-item { background: var(--bg2); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--white2);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.faq-q:hover { color: var(--gold); }
+.faq-q.active { color: var(--gold); }
+.faq-icon {
+  width: 24px; height: 24px;
+  border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--gold);
+  transition: transform var(--transition);
+}
+.faq-q.active .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+  padding: 0 28px;
+  font-size: 14.5px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.faq-a.open {
+  max-height: 200px;
+  padding: 0 28px 22px;
+}
+
+/* ============================================
+   FINAL CTA
+============================================ */
+#final-cta {
+  padding: 140px 0;
+  background: var(--bg2);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#final-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.final-headline {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  position: relative;
+}
+.final-headline em { color: var(--gold); font-style: italic; }
+.final-body {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--white3);
+  max-width: 520px;
+  margin: 0 auto 44px;
+  line-height: 1.75;
+  position: relative;
+}
+.btn-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: #000;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 22px 56px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.btn-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.btn-final:hover::before { transform: translateX(0); }
+.btn-final:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(201,168,76,0.35); }
+.btn-final span { position: relative; z-index: 1; }
+.final-subtext {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  position: relative;
+}
+.final-subtext span { margin: 0 8px; }
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: #030303;
+  border-top: 1px solid var(--gold-border);
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ============================================
+   SOCIAL PROOF BAR
+============================================ */
+#social-badges {
+  padding: 48px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+}
+.badges-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  flex-wrap: wrap;
+}
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.65;
+  transition: opacity var(--transition);
+  cursor: default;
+}
+.badge-item:hover { opacity: 1; }
+.badge-icon-wrap {
+  width: 44px; height: 44px;
+  border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.badge-text { font-size: 12px; font-weight: 500; color: var(--white3); line-height: 1.4; }
+.badge-text strong { display: block; color: var(--gold); font-size: 13px; }
+
+/* ============================================
+   STICKY MOBILE CTA
+============================================ */
+#sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 9990;
+  background: rgba(3,3,3,0.97);
+  border-top: 1px solid var(--gold-border);
+  backdrop-filter: blur(16px);
+  padding: 12px 20px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+#sticky-cta.show { transform: translateY(0); }
+.sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.sticky-text { font-size: 12px; color: var(--white3); line-height: 1.4; }
+.sticky-text strong { color: var(--gold); display: block; font-size: 14px; font-weight: 600; }
+.sticky-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+.sticky-btn:hover { background: var(--gold-light); }
+
+/* ============================================
+   LIVE ACTIVITY POPUP
+============================================ */
+#live-popup {
+  position: fixed;
+  bottom: 90px;
+  left: 24px;
+  z-index: 9980;
+  background: rgba(8,8,8,0.96);
+  border: 1px solid var(--gold-border);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px;
+  max-width: 280px;
+  backdrop-filter: blur(12px);
+  transform: translateX(-120%);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+}
+#live-popup.show { transform: translateX(0); }
+.popup-inner { display: flex; align-items: center; gap: 12px; }
+.popup-dot {
+  width: 8px; height: 8px;
+  background: #4caf7d;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px #4caf7d;
+  animation: pulse-green 1.5s ease-in-out infinite;
+}
+.popup-text { font-size: 12px; line-height: 1.5; color: var(--white3); }
+.popup-text strong { color: var(--white); display: block; font-size: 13px; }
+.popup-time { font-size: 10px; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,61,0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(76,175,61,0); }
+}
+
+/* ============================================
+   GUARANTEE SECTION
+============================================ */
+#guarantee {
+  padding: 80px 0;
+  background: var(--bg);
+}
+.guarantee-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 52px;
+  align-items: center;
+  border: 1px solid var(--gold-border);
+  padding: 52px;
+  position: relative;
+  overflow: hidden;
+}
+.guarantee-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.guarantee-seal {
+  width: 140px; height: 140px;
+  border: 2px solid var(--gold-border);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+.guarantee-seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold-border);
+  border-radius: 50%;
+}
+.guarantee-seal-icon { font-size: 36px; margin-bottom: 4px; }
+.guarantee-seal-text {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  line-height: 1.4;
+}
+.guarantee-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.guarantee-title em { color: var(--gold); font-style: italic; }
+.guarantee-body {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--white3);
+  line-height: 1.8;
+}
+.guarantee-body strong { color: var(--white); font-weight: 500; }
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  .pain-grid { grid-template-columns: repeat(3, 1fr); }
+  .comparison-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  #sticky-cta { display: block; }
+  .guarantee-inner { grid-template-columns: 1fr; text-align: center; padding: 36px 28px; gap: 32px; }
+  #live-popup { left: 12px; right: 12px; max-width: none; bottom: 80px; }
+  .container { padding: 0 20px; }
+  #navbar { padding: 12px 20px; top: 30px; }
+  #navbar.scrolled { padding: 10px 20px; }
+  #announcement-bar { font-size: 10px; padding: 7px 12px; }
+  .hero-content { padding: 0 20px; }
+  .hero-trust { flex-direction: column; gap: 12px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--gold-border); }
+  .stat-item:nth-child(odd) { border-right: 1px solid var(--gold-border); }
+  .pain-grid { grid-template-columns: repeat(2, 1fr); }
+  .comparison-wrap { grid-template-columns: 1fr; }
+  .comp-panel { padding: 36px 28px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .affiliate-inner { grid-template-columns: 1fr; gap: 48px; }
+  .affiliate-bottom { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .countdown-block { min-width: 64px; padding: 12px 16px; }
+  .countdown-num { font-size: 30px; }
+  .price-box { min-width: 0; width: 100%; }
+  footer { flex-direction: column; text-align: center; }
+  .nav-name { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-headline { font-size: 48px; }
+  .btn-primary { padding: 16px 28px; font-size: 12px; width: 100%; justify-content: center; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .affiliate-bottom { grid-template-columns: repeat(2, 1fr); }
+  .affiliate-mini-stats { flex-direction: column; gap: 16px; }
+  .btn-final { width: 100%; justify-content: center; padding: 18px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     ANNOUNCEMENT BAR
+============================================ -->
+<div id="announcement-bar">
+  <span class="pulse-dot"></span>
+  <span class="bar-gold">⏰ ХЯМДРАЛ</span> · Жилийн VIP эрх: <span style="text-decoration:line-through;opacity:0.6;">$1,200</span> → <span class="bar-gold">$900</span> &nbsp;·&nbsp; <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" style="color:var(--gold);font-weight:700;letter-spacing:0.08em;">АВАХ →</a>
+</div>
+
+<!-- ============================================
+     NAVIGATION
+============================================ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-badge">1%</div>
+    <div class="nav-name">The 1% Club</div>
+  </div>
+  <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" class="nav-cta">НЭГДЭХ →</a>
+</nav>
+
+<!-- ============================================
+     HERO SECTION
+============================================ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mongolia's #1 Online Business Community</div>
+    <h1 class="hero-headline">
+      Ажил Дуусаад
+      <span class="line2">Дансаа Харна уу</span>
+    </h1>
+    <p class="hero-sub">
+      Орлого олохыг хүсдэг. Гэхдээ хаанаас эхлэхийг мэдэхгүй.<br>
+      Монголд яаж ажилладагийг хэн ч тайлбарласангүй —<br>
+      753+ хүн тэр хариултыг олсон. Одоо чиний ээлж.
+    </p>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div><span id="member-counter">750</span>+ гишүүн</div>
+      <div class="trust-item"><div class="trust-dot"></div>Skool Top 7 Дэлхийд</div>
+      <div class="trust-item"><div class="trust-dot"></div>30 хоногт анхны орлого</div>
+    </div>
+    <!-- Live join notice -->
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:10px 18px;margin-bottom:28px;animation:fadeUp 0.9s ease 1s both;">
+      <span style="width:7px;height:7px;background:#4caf7d;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px #4caf7d;animation:pulse-green 1.5s ease-in-out infinite;"></span>
+      <span style="font-size:12px;color:var(--white3);">Энэ долоо хоногт <strong style="color:var(--white);">23 хүн</strong> нэгдсэн · Сүүлд: <strong style="color:var(--gold);">Б. Мөнхзул, УБ</strong></span>
+    </div>
+    <div class="hero-cta-wrap">
+      <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" class="btn-primary">
+        <span>ОДОО НЭГДЭХ — ҮНЭГҮЙ ТУРШИНА →</span>
+      </a>
+      <div class="hero-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+        Яаж ажилладагийг харах ↓
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     STATS BAR
+============================================ -->
+<section id="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item fade-up">
+      <div class="stat-num"><span id="stat-counter">750</span>+</div>
+      <div class="stat-label">Идэвхтэй<br>гишүүн</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">Комисс<br>тогтмол орлого</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Хоногт<br>анхны орлого</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">Top 7</div>
+      <div class="stat-label">Skool<br>Дэлхийн</div>
+    </div>
+  </div>
+  <!-- Live visitor strip -->
+  <div style="background:#000;border-top:1px solid rgba(201,168,76,0.12);padding:12px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:center;gap:10px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,168,76,0.6);">Энэ хуудсыг <span id="live-viewers" style="color:var(--gold);">12</span> хүн үзсэн</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     INFLATION / 99% SECTION
+============================================ -->
+<section id="inflation" style="padding:100px 0;background:var(--bg2);">
+  <div class="container" style="max-width:900px;">
+    <div class="fade-up" style="margin-bottom:12px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">
+        <span style="width:7px;height:7px;background:var(--gold);border-radius:50%;display:inline-block;"></span>ЯАГААД ОДОО
+      </span>
+    </div>
+    <h2 class="section-title fade-up" style="margin-bottom:40px;">
+      Нийгмийн<br><em>99% хүмүүс</em>
+    </h2>
+    <div class="fade-up" style="background:#0d0d0d;border:1px solid var(--gold-border);padding:40px;margin-bottom:40px;text-align:center;">
+      <div style="font-family:var(--font-display);font-size:clamp(60px,10vw,100px);font-weight:300;color:var(--gold);line-height:1;">−15%</div>
+      <p style="font-size:15px;color:var(--white3);line-height:1.8;margin-top:16px;max-width:480px;margin-left:auto;margin-right:auto;">
+        Инфляцийн улмаас чиний мөнгөний худалдан авах чадвар <strong style="color:var(--white);">жил бүр −15% буурч байна.</strong><br>
+        Цалин авч байгаа ч гэсэн, бодитоор жил бүр ядуурч байна.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--gold-border);" class="fade-up">
+      <div style="display:grid;grid-template-columns:48px 1fr;gap:20px;padding:28px 32px;border-bottom:1px solid var(--gold-border);align-items:start;">
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:300;color:rgba(201,168,76,0.25);line-height:1;padding-top:4px;">01</div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px;">Цалин авлаа. Зарлага гарлаа. Юу ч үлдсэнгүй.</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">Орон сууц, хоол, утас, зээл — сарын эцэст хасаад юу үлддэг вэ? Энэ мөчлөг дараа сард дахин давтагдана.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:48px 1fr;gap:20px;padding:28px 32px;border-bottom:1px solid var(--gold-border);align-items:start;">
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:300;color:rgba(201,168,76,0.25);line-height:1;padding-top:4px;">02</div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px;">YouTube үзлээ, course худалдаж авлаа — орлого тэг хэвээр.</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">Мэдлэг байна. Гэхдээ жинхэнэ алхам байхгүй. "Маргааш эхэлнэ" гэсэн өдрүүд жил болж өнгөрдөг.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:48px 1fr;gap:20px;padding:28px 32px;align-items:start;">
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:300;color:rgba(201,168,76,0.25);line-height:1;padding-top:4px;">03</div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px;">5 жилийн дараа яг одоогийн байдалдаа байна.</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">Өөрчлөлт хийхгүй бол орлого тэр хэвээр, амьдрал тэр хэвээрээ. Энэ зөгнөл биш — статистик.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PROBLEM SECTION
+============================================ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">АСУУДАЛ</div>
+      <h2 class="section-title">Яагаад ихэнх хүн <em>амжилтгүй</em> болдог вэ</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card fade-up">
+        <div class="pain-num">01</div>
+        <div class="pain-title">Хаанаас эхлэхийг мэдэхгүй</div>
+        <div class="pain-body">Интернэтээр мөнгө олдог гэдгийг мэднэ. Хийж үзсэн — үр дүн алга. Яагаад болохгүй байгааг хэн ч тайлбарлахгүй.</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-num">02</div>
+        <div class="pain-title">Монголд ажилладаг эсэхэд эргэлздэг</div>
+        <div class="pain-body">Гадаадын аргууд. PayPal шаарддаг. Монгол дансандаа мөнгө авах гарц байхгүй юм шиг санагддаг.</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-num">03</div>
+        <div class="pain-title">Дангаараа туршиж байна</div>
+        <div class="pain-body">Зөвлөдөг хүн байхгүй. Алдаа гарахад хэн ч тусалдаггүй. YouTube-н видеонд гацаад хоосон гарна.</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-num">04</div>
+        <div class="pain-title">"Цаг байхгүй" гэж өөрийгөө итгүүлдэг</div>
+        <div class="pain-body">Ажил, гэр, хүүхэд, амьдрал. Бизнесийн мөрөөдөл зөвхөн шөнө орондоо ирдэг — өдөр нь мартагддаг.</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-num">05</div>
+        <div class="pain-title">Хойшлуулсаар байна</div>
+        <div class="pain-body">"Дараа эхэлнэ." — Тэр "дараа" хэзээ ирэхийг хүлээхийн тулд хэдэн жил өнгөрсөн байна.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     COMPARISON
+============================================ -->
+<section id="comparison">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">ХАРЬЦУУЛАЛТ</div>
+      <h2 class="section-title">Тэд <em>vs</em> Бид</h2>
+    </div>
+    <div class="comparison-wrap">
+      <div class="comp-panel comp-bad fade-up">
+        <div class="comp-label">✕ Өмнө нь — дангаараа туршихад</div>
+        <ul class="comp-list">
+          <li><i class="comp-icon">✕</i>Видео үзнэ, дуусмагц юу хийхийг мэдэхгүй</li>
+          <li><i class="comp-icon">✕</i>Монголд ажилладаг эсэхэд эргэлздэг</li>
+          <li><i class="comp-icon">✕</i>Мөнгө авах арга байхгүй — PayPal шаарддаг</li>
+          <li><i class="comp-icon">✕</i>Асуулт асуухад хариулах хүн байдаггүй</li>
+          <li><i class="comp-icon">✕</i>6 сар өнгөрч, орлого тэг хэвээрээ</li>
+        </ul>
+      </div>
+      <div class="comp-panel comp-good fade-up">
+        <div class="comp-label">✓ The 1% Club-д нэгдсэний дараа</div>
+        <ul class="comp-list">
+          <li><i class="comp-icon">✓</i>Монгол хэлээр, алхам алхмаар тодорхой систем</li>
+          <li><i class="comp-icon">✓</i>Khan Bank, Golomt-руу шууд мөнгө орно</li>
+          <li><i class="comp-icon">✓</i>30 хоногт анхны орлого — 753+ хүн баталсан</li>
+          <li><i class="comp-icon">✓</i>Mentor, community 24/7 дэмжлэг</li>
+          <li><i class="comp-icon">✓</i>Унтаж байхад дансанд мөнгө орно</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     HOW IT WORKS
+============================================ -->
+<section id="how">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">СИСТЕМ</div>
+      <h2 class="section-title">Яаж <em>ажилладаг</em> вэ?</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-bg-num">1</div>
+        <div class="step-timing">Өдөр 1 — 5 минут</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">Нэгд — тэр агшинд нэвтрэ</div>
+        <div class="step-body">Нэгдсэн даруй 300+ цагийн сургалт, community бүхэлдээ нээгдэнэ. Хүлээх шаардлагагүй, level ахих шаардлагагүй.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-bg-num">2</div>
+        <div class="step-timing">Өдөр 7–14</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Замаа сонго — системийг дага</div>
+        <div class="step-body">Affiliate, e-commerce, content — өөрт тохирохыг сонгоод бэлэн алхмуудыг дагана. Mentor-ууд шат бүрт хажууд байна.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-bg-num">3</div>
+        <div class="step-timing">Өдөр 21–30</div>
+        <div class="step-icon">💰</div>
+        <div class="step-title">Анхны орлого — дараа нь өсгө</div>
+        <div class="step-body">Систем ажилладаг — чи зөвхөн дагана. Анхны орлогоо авсны дараа mentor-уудтай хамтран цаашид томруулна.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     WHAT YOU GET
+============================================ -->
+<section id="features">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">ЯГ ЮУ АВАХ ВЭ</div>
+      <h2 class="section-title">Онол биш,<br><em>бодит систем.</em></h2>
+      <p style="font-size:17px;color:var(--muted);margin-top:16px;font-weight:300;">$1,000–$10,000/сар орлого бүтээхэд туршигдсан, ажилладаг арга.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🖥️</span>
+        <div class="feature-title">E-Commerce сургалт</div>
+        <div class="feature-body">Онлайн бараа зарах бүрэн систем — санаа олохоос захиалга авах хүртэл бүгдийг зааж өгнө.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">📱</span>
+        <div class="feature-title">Контент сургалт</div>
+        <div class="feature-body">Instagram, YouTube дээр Монгол аудиторт хүрч, дагагчдаа орлого болгох арга барил.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🤖</span>
+        <div class="feature-title">AI сургалт</div>
+        <div class="feature-body">ManyChat, Claude, Opus Clip ашиглан бизнесийг автоматжуулж, цагаа хэмнэж, өрсөлдөгчөөсөө түрүүлнэ.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">📞</span>
+        <div class="feature-title">7 хоног бүрийн LIVE дуудлага</div>
+        <div class="feature-body">Tugo-тэй шууд асуулт тавих, өөрийн кейсийг шинжлүүлэх. Жилийн туршид тасралтгүй.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🌐</span>
+        <div class="feature-title">Амьд уулзалт · Luxury аялал · Тэмцээн</div>
+        <div class="feature-body">Ижил зорилготой хүмүүстэй биечлэн уулзах, холбоо тогтоох. VIP оройн зоог 2 долоо хоног тутам.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">💰</span>
+        <div class="feature-title">40% тогтмол комисс</div>
+        <div class="feature-body">Нэг хүн оруулахад $39.6 сар бүр автоматаар орно. Хамгийн хурдан орлого эхлэх арга.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     НЭГДМЭГЦ SECTION (Image 4)
+============================================ -->
+<section id="join-benefits" style="padding:100px 0;background:var(--bg);">
+  <div class="container" style="max-width:860px;">
+    <div class="fade-up" style="margin-bottom:48px;">
+      <h2 class="section-title">Нэгдмэгц<br><em>бүх зүйл нээгдэнэ.</em></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--gold-border);border:1px solid var(--gold-border);" class="fade-up">
+      <div style="background:var(--bg2);padding:32px 36px;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;">
+        <span style="font-size:36px;line-height:1;">👨‍💻</span>
+        <div>
+          <div style="font-size:17px;font-weight:600;color:var(--white);margin-bottom:8px;">Нэгдсэн өдрөөсөө бүх хичээл нээгдэнэ</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">Level ахих, хүлээх шаардлагагүй. 300+ цагийн контентод тэр агшинд хандана.</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:32px 36px;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;">
+        <span style="font-size:36px;line-height:1;">💰</span>
+        <div>
+          <div style="font-size:17px;font-weight:600;color:var(--white);margin-bottom:8px;">Найздаа санал болгоод 40% комисс ав</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">$99 × 40% = $39.6 нэг referral тутамд, сар бүр тогтмол. Хамгийн хурдан орлого эхлүүлэх арга.</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:32px 36px;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;border-top:1px solid var(--gold-border);">
+        <span style="font-size:36px;line-height:1;">⭐</span>
+        <div>
+          <div style="font-size:17px;font-weight:600;color:var(--gold);margin-bottom:8px;">VIP: Tugo-тэй 1 цагийн хувийн зөвлөгөө</div>
+          <div style="font-size:13.5px;color:var(--muted);line-height:1.7;">VIP гишүүн бүр Tugo-оос өөрийн тохиолдолд тохирсон зөвлөгөө авах эрхтэй.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SOCIAL PROOF BADGES
+============================================ -->
+<section id="social-badges">
+  <div class="container">
+    <div class="badges-wrap">
+      <div class="badge-item fade-up">
+        <div class="badge-icon-wrap">🏆</div>
+        <div class="badge-text"><strong>Skool Top 7</strong>Дэлхийн жагсаалт</div>
+      </div>
+      <div class="badge-item fade-up">
+        <div class="badge-icon-wrap">👥</div>
+        <div class="badge-text"><strong>750+ гишүүн</strong>Идэвхтэй community</div>
+      </div>
+      <div class="badge-item fade-up">
+        <div class="badge-icon-wrap">🇲🇳</div>
+        <div class="badge-text"><strong>Монгол #1</strong>Онлайн бизнес</div>
+      </div>
+      <div class="badge-item fade-up">
+        <div class="badge-icon-wrap">⚡</div>
+        <div class="badge-text"><strong>30 хоног</strong>Анхны орлого</div>
+      </div>
+      <div class="badge-item fade-up">
+        <div class="badge-icon-wrap">🏦</div>
+        <div class="badge-text"><strong>Khan Bank</strong>Golomt дэмжинэ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TESTIMONIALS
+============================================ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">БАТАЛГАА</div>
+      <h2 class="section-title">Тэдний үг — <em>бодит үр дүн</em></h2>
+      <p style="font-size:15px;color:var(--muted);margin-top:12px;font-weight:300;">Тоо цоо шинэ. Хүн бодит. Монголд ажилладаг.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">₮890,000</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">ЭХНИЙ 30 ХОНОГ</div>
+        <p class="testi-quote">"Эхний сардаа л affiliate-аас орлого авлаа. Систем үнэхээр ажилладаг байсан — зөвхөн дагах л хэрэгтэй байв. Итгэж байгаагүй ч гэсэн."</p>
+        <div class="testi-name">Б. Мөнхзул</div>
+        <div class="testi-city">Улаанбаатар · Affiliate гишүүн · 4 сар</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">$640/сар</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">3 САРЫН ДАРАА</div>
+        <p class="testi-quote">"Ажлаасаа гарч бол болохгүй байсан. Одоо цалингаасаа илүү орлого орж байна. Гэр бүлдээ итгүүлж чадсан нь хамгийн том амжилт."</p>
+        <div class="testi-name">Д. Энхбаатар</div>
+        <div class="testi-city">Дархан · Контент + Affiliate · 6 сар</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">₮1,200,000</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">2-Р САРД</div>
+        <p class="testi-quote">"Монгол хэлэнд тохирсон систем байна гэдэгт итгэдэггүй байсан. Одоо сар бүр тогтмол орлого орж, хоёр дахь эх үүсвэр болсон."</p>
+        <div class="testi-name">Г. Оюунбаатар</div>
+        <div class="testi-city">Улаанбаатар · E-Commerce · 5 сар</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">$312/сар</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">8 REFERRAL-ААС</div>
+        <p class="testi-quote">"Найздаа хуваалцсан 8 link-ээс сар бүр $312 орж байна. Өдөрт 20 минут зарцуулдаг. Энэ бодит passive income."</p>
+        <div class="testi-name">Н. Батболд</div>
+        <div class="testi-city">Улаанбаатар · Affiliate · 3 сар</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">₮560,000</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">ЭХНИЙ 3 ДОЛОО ХОНОГ</div>
+        <p class="testi-quote">"Сургалт маш тодорхой — алхам алхмаар. Туршлага байхгүй байсан ч хурдан эхэлж чадсан. Golomt-ын дансандаа мөнгө орохыг харахад итгэмгүй байлаа."</p>
+        <div class="testi-name">С. Уянга</div>
+        <div class="testi-city">Эрдэнэт · Контент · 2 сар</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-badge">✓ Баталгаажсан гишүүн</div>
+        <div class="testi-amount">$1,100/сар</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px;letter-spacing:0.08em;">6 САРЫН ДАРАА</div>
+        <p class="testi-quote">"6 сарын дараа онлайн орлого цалингаа давлаа. Ажлаа орхиод бүрэн шилжсэн. Энэ шийдвэрийг эртхэн гаргаагүйдаа харамсдаг."</p>
+        <div class="testi-name">Т. Мөнхбаяр</div>
+        <div class="testi-city">Улаанбаатар · Affiliate + AI · 8 сар</div>
+      </div>
+    </div>
+
+    <!-- Trust reinforcement bar -->
+    <div class="fade-up" style="margin-top:2px;background:var(--bg2);border:1px solid var(--gold-border);padding:28px 40px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:24px;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:300;color:var(--gold);">4.9/5</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:0.08em;">ДУНДАЖ ҮНЭЛГЭЭ</div>
+      </div>
+      <div style="width:1px;height:48px;background:var(--gold-border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:300;color:var(--gold);">750+</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:0.08em;">АМЖИЛТТАЙ ГИШҮҮН</div>
+      </div>
+      <div style="width:1px;height:48px;background:var(--gold-border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:300;color:var(--gold);">87%</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:0.08em;">30 ХОНОГТ ОРЛОГО</div>
+      </div>
+      <div style="width:1px;height:48px;background:var(--gold-border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:300;color:var(--gold);">Top 7</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:0.08em;">SKOOL ДЭЛХИЙД</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     VIP SECTION
+============================================ -->
+<section id="vip">
+  <div class="container">
+    <div class="vip-inner fade-up">
+      <div class="section-tag">ТУСГАЙ САНАЛ · 4/30 ДУУСНА</div>
+      <h2 class="vip-title">Жилийн VIP эрх<br><em>хямдарлаа.</em></h2>
+      <p style="font-size:16px;color:var(--white3);font-weight:300;max-width:500px;margin:0 auto 28px;line-height:1.75;">$116/сар-ын Premium эрхийг жилийн нэг удаагийн төлбөрөөр ердөө <strong style="color:var(--gold);">$75/сар-аар</strong> аваарай.</p>
+      <div class="vip-urgency">
+        ⚠️ Энэхүү хямдрал <strong>4/30-ны шөнө дуусна.</strong> Дараа нь $1,200 болно.
+      </div>
+      <div class="countdown-wrap">
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-days">02</span>
+          <div class="countdown-unit">Өдөр</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-h">09</span>
+          <div class="countdown-unit">Цаг</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-m">39</span>
+          <div class="countdown-unit">Минут</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block">
+          <span class="countdown-num" id="cd-s">32</span>
+          <div class="countdown-unit">Секунд</div>
+        </div>
+      </div>
+      <ul class="vip-benefits">
+        <li><span class="vip-check">✓</span><div><strong>Бүх сургалт — нэгдсэн өдрөөсөө нээгдэнэ</strong><br><span style="font-size:12px;color:var(--muted);">E-Commerce, Контент, AI — нэмэлт төлбөргүй, хязгааргүй</span></div></li>
+        <li><span class="vip-check">✓</span><div><strong>7 хоног бүрийн LIVE дуудлага</strong><br><span style="font-size:12px;color:var(--muted);">Жилийн туршид тасралтгүй — асуулт, кейс, зөвлөгөө</span></div></li>
+        <li><span class="vip-check">✓</span><div><strong>2 долоо хоног тутам VIP оройн зоог</strong><br><span style="font-size:12px;color:var(--muted);">Зөвхөн VIP гишүүдэд зориулсан онцгой биечлэн уулзалт</span></div></li>
+        <li><span class="vip-check">✓</span><div><strong>Хойшид нэмэгдэх бүх курс — үнэгүй</strong><br><span style="font-size:12px;color:var(--muted);">Шинэ сургалт нэмэгдэх бүрт нэмэлт төлбөр байхгүй</span></div></li>
+        <li><span class="vip-check">✓</span><div><strong style="color:var(--gold);">$492 хэмнэлт — сарын үнэтэй харьцуулахад</strong><br><span style="font-size:12px;color:var(--muted);">$1,392-н оронд ердөө $900. 4/30 хүртэл л.</span></div></li>
+      </ul>
+      <div class="price-box">
+        <div class="price-row">
+          <span class="price-label">Хуучин үнэ: $116/сар × 12 сар</span>
+          <span class="price-value"><s>$1,392</s></span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Одоо авбал = $75/сар-аар 12 сар</span>
+          <span class="price-value highlight">$900</span>
+        </div>
+      </div>
+      <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" class="btn-primary" style="font-size:13px;padding:18px 44px;">
+        <span>ЖИЛИЙН VIP АВАХ — $900 →</span>
+      </a>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px;letter-spacing:0.08em;">Нэн даруй хандалт · 4/30-ны шөнө хүртэл</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FAQ SECTION
+============================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Түгээмэл <em>асуултууд</em></h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-q">
+          Монголд үнэхээр ажилладаг уу?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Тийм. Khan Bank болон Golomt-руу шууд мөнгө авдаг 753+ гишүүн байгаа нь хамгийн том баталгаа. Гадаад данс, PayPal шаардахгүй.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Туршлага байхгүй бол яах вэ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Туршлага огт шаардахгүй. Систем нь тэглээс эхлэн алхам алхмаар заана. Олон гишүүн маань ямар ч туршлагагүйгээр эхэлж, 30 хоногт орлого авсан.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Хэр хурдан орлого харах вэ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Дундажаар 30 хоног. Хамгийн хурдан бол 7 хоногт анхны орлого авсан гишүүн бий. Систем дагаад хийвэл хугацаа зөрөхгүй.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Сар бүр төлдөг үү? Цуцлах боломжтой юу?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Сарын гишүүнчлэл $99/сар. Жилийн VIP $900 нэг удаа. Хоёулаа хэзээ ч цуцлах боломжтой — гэрээ байхгүй, шалтгаан тайлбарлах шаардлагагүй.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Ямар сургалтууд байдаг вэ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Affiliate marketing, контент бүтээлч, AI tools (Claude, ManyChat, Opus Clip), e-commerce — нийт 300+ цагийн бодит агуулга. Бүгд Монгол хэлээр.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Асуулт гарвал хаана асуух вэ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Community чат дотор хэзээ ч асуух боломжтой. Мөн 7 хоног бүрийн LIVE дуудлага дээр Tugo-тэй шууд ярилцана.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     GUARANTEE SECTION
+============================================ -->
+<section id="guarantee">
+  <div class="container">
+    <div class="guarantee-inner fade-up">
+      <div class="guarantee-seal">
+        <div class="guarantee-seal-icon">🛡️</div>
+        <div class="guarantee-seal-text">ИТГЭЛ<br>БАТАЛГАА</div>
+      </div>
+      <div>
+        <h3 class="guarantee-title">Эрсдэл <em>байхгүй.</em></h3>
+        <p class="guarantee-body">
+          Нэгдсэн өдрөөсөө <strong>бүх сургалтад шууд хандана.</strong> Хэзээ ч, ямар ч шалтгаангүйгээр цуцлах боломжтой.<br><br>
+          Бид чиний амжилтанд үнэхээр итгэдэг учир <strong>30 хоног дотор орлого эхлэхгүй бол</strong> mentor-уудтай биечлэн нэмэлтээр ажиллана. Замдаа дангаараа явахгүй.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     EMAIL CAPTURE SECTION
+============================================ -->
+<section id="email-capture" style="padding:80px 0;background:var(--bg2);border-top:1px solid var(--gold-border);">
+  <div class="container">
+    <div class="fade-up" style="max-width:580px;margin:0 auto;text-align:center;">
+      <div class="section-tag" style="display:inline-block;margin-bottom:20px;">ҮНЭГҮЙ</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);font-weight:300;color:var(--white);line-height:1.2;margin-bottom:12px;">
+        Монголд affiliate-ээр<br><em style="color:var(--gold);font-style:italic;">мөнгө олох гарын авлага</em>
+      </h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.7;">Email хаягаа үлдээгээрэй — Khan Bank, Golomt-руу орлого авах алхам алхмаар заавар илгээнэ.</p>
+
+      <div id="email-form-wrap">
+        <div style="display:flex;gap:2px;max-width:480px;margin:0 auto 12px;">
+          <input
+            type="email"
+            id="capture-email"
+            placeholder="tanii@email.com"
+            style="flex:1;background:var(--bg3);border:1px solid var(--gold-border);color:var(--white);font-family:var(--font-body);font-size:14px;padding:16px 20px;outline:none;transition:border 0.3s;"
+            onfocus="this.style.borderColor='var(--gold)'"
+            onblur="this.style.borderColor='var(--gold-border)'"
+          >
+          <button
+            onclick="submitEmail()"
+            style="background:var(--gold);color:#000;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:16px 24px;border:none;cursor:pointer;white-space:nowrap;transition:background 0.3s;"
+            onmouseover="this.style.background='#e2c06a'"
+            onmouseout="this.style.background='var(--gold)'"
+          >АВАХ →</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:0.05em;">🔒 Spam илгээхгүй · Хэзээ ч бүртгэлээ цуцлах боломжтой</div>
+      </div>
+
+      <!-- Success state -->
+      <div id="email-success" style="display:none;background:rgba(76,175,61,0.08);border:1px solid rgba(76,175,61,0.3);padding:24px 32px;">
+        <div style="font-size:28px;margin-bottom:8px;">✅</div>
+        <div style="font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px;">Амжилттай! Удахгүй ирнэ.</div>
+        <div style="font-size:13px;color:var(--muted);">Имэйлээ шалгаарай — 5 минутын дотор ирнэ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FINAL CTA
+============================================ -->
+<section id="final-cta">
+  <div class="container">
+    <div class="section-tag fade-up" style="display:inline-block;margin-bottom:24px;">ЭХЛЭХ ЦАГ</div>
+    <h2 class="final-headline fade-up">Маргааш биш. <em>Одоо.</em></h2>
+    <p class="final-body fade-up">753+ хүн эхэлсэн. Систем ажилладаг нь батлагдсан.<br>Зөвхөн чиний нэг шийдвэр дутаж байна.</p>
+
+    <!-- Dual CTA cards -->
+    <div class="fade-up" style="display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:700px;margin:0 auto 44px;background:var(--gold-border);">
+      <div style="background:var(--bg3);padding:36px 32px;text-align:center;border:1px solid var(--gold-border);">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">САРЫН ГИШҮҮНЧЛЭЛ</div>
+        <div style="font-family:var(--font-display);font-size:48px;font-weight:300;color:var(--white);line-height:1;margin-bottom:6px;">$99</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:24px;">/сар · хэзээ ч цуцлах</div>
+        <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" style="display:block;background:transparent;border:1px solid var(--gold-border);color:var(--gold);font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:13px 20px;transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='transparent'">САРЫН ЭРХ АВАХ →</a>
+      </div>
+      <div style="background:#090901;padding:36px 32px;text-align:center;border:2px solid var(--gold);position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:5px 16px;white-space:nowrap;">⭐ ХАМГИЙН САЙН ЗАМ</div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">ЖИЛИЙН VIP · 4/30 ДУУСНА</div>
+        <div style="font-family:var(--font-display);font-size:48px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:2px;">$900</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">= $75/сар · <s style="opacity:0.5;">$1,392</s></div>
+        <div style="font-size:11px;color:#4caf7d;margin-bottom:24px;font-weight:500;">$492 хэмнэнэ</div>
+        <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" style="display:block;background:var(--gold);color:#000;font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:13px 20px;transition:all 0.3s;" onmouseover="this.style.background='#e2c06a'" onmouseout="this.style.background='var(--gold)'">ЖИЛИЙН VIP АВАХ →</a>
+      </div>
+    </div>
+
+    <div class="final-subtext fade-up">
+      <span>Нэн даруй хандалт</span>·<span>Монгол хэлэнд</span>·<span>Khan Bank · Golomt</span>·<span>Skool Top 7</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer>
+  <div class="footer-copy">The 1% Club © 2025 · Монголын #1 Онлайн Бизнес Community</div>
+  <div class="footer-links">
+    <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" target="_blank">Skool</a>
+    <a href="https://www.instagram.com" target="_blank">Instagram</a>
+    <a href="https://www.youtube.com/@tugo116" target="_blank">YouTube</a>
+  </div>
+</footer>
+
+<!-- ============================================
+     LIVE ACTIVITY POPUP
+============================================ -->
+<div id="live-popup">
+  <div class="popup-inner">
+    <div class="popup-dot"></div>
+    <div class="popup-text">
+      <strong id="popup-name">Б. Мөнхзул орлого авлаа</strong>
+      <span id="popup-detail">₮890,000 · Affiliate орлого</span>
+      <div class="popup-time" id="popup-time">2 цагийн өмнө · Улаанбаатар</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     STICKY MOBILE CTA
+============================================ -->
+<div id="sticky-cta">
+  <div class="sticky-inner">
+    <div class="sticky-text">
+      <strong>VIP — $900 · 4/30 дуусна</strong>
+      Нэн даруй хандалт · Skool Top 7
+    </div>
+    <a href="https://www.skool.com/1percent/about?ref=ebe8e9e1553741ce89ceaf2820cbc10f" class="sticky-btn">АВАХ →</a>
+  </div>
+</div>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+/* ---- TELEGRAM VISITOR TRACKING ---- */
+(function() {
+  // ⚙️ ТОХИРГОО — өөрийн Bot Token болон Chat ID-г энд оруул
+  var BOT_TOKEN = '8049317732:AAE8_VcSXb0gv2SOJzirjZoDigwBOwnaGyA';
+  var CHAT_ID   = '8629796493';
+
+  if (BOT_TOKEN === 'YOUR_BOT_TOKEN') return; // Token оруулаагүй бол зогсоо
+
+  // Давхардал хаших — 30 минутад нэг удаа л явуулна
+  var lastSent = parseInt(sessionStorage.getItem('tg_sent') || '0');
+  if (Date.now() - lastSent < 30 * 60 * 1000) return;
+  sessionStorage.setItem('tg_sent', Date.now());
+
+  // Хэрэглэгчийн мэдээлэл цуглуулах
+  var ua        = navigator.userAgent;
+  var platform  = /Android/i.test(ua) ? '📱 Android'
+                : /iPhone|iPad/i.test(ua) ? '🍎 iOS'
+                : /Windows/i.test(ua) ? '💻 Windows'
+                : /Mac/i.test(ua) ? '🍏 Mac'
+                : '🖥️ Other';
+  var browser   = /Chrome/i.test(ua) && !/Edg/i.test(ua) ? 'Chrome'
+                : /Firefox/i.test(ua) ? 'Firefox'
+                : /Safari/i.test(ua) ? 'Safari'
+                : /Edg/i.test(ua) ? 'Edge'
+                : 'Other';
+  var now       = new Date();
+  var timeStr   = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+  var dateStr   = now.getFullYear() + '/' + String(now.getMonth()+1).padStart(2,'0') + '/' + String(now.getDate()).padStart(2,'0');
+  var ref = document.referrer;
+  var refLabel = !ref ? 'Шууд орсон'
+               : ref.includes('linktr.ee') || ref.includes('tr.ee') ? '🌿 Linktree'
+               : ref.includes('instagram.com') ? '📸 Instagram'
+               : ref.includes('facebook.com') ? '📘 Facebook'
+               : ref.includes('t.co') || ref.includes('twitter.com') ? '🐦 Twitter'
+               : ref.includes('youtube.com') ? '▶️ YouTube'
+               : ref;
+  var url       = window.location.href.split('?')[0];
+
+  // UTM параметрүүд шалгах
+  var params    = new URLSearchParams(window.location.search);
+  var utm       = '';
+  if (params.get('utm_source')) utm = '\n📌 UTM: ' + params.get('utm_source') + ' / ' + (params.get('utm_medium') || '') + ' / ' + (params.get('utm_content') || '');
+
+  var msg = '🔔 *Шинэ visitor орлоо!*\n\n'
+          + '🕐 ' + dateStr + ' · ' + timeStr + '\n'
+          + platform + ' · ' + browser + '\n'
+          + '🌐 Хуудас: ' + url
+          + utm + '\n'
+          + '↩️ Referrer: ' + refLabel;
+
+  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown' })
+  }).catch(function() {}); // Алдаа гарсан ч хуудасны ажиллагаанд нөлөөлөхгүй
+})();
+
+/* ---- PARTICLE CANVAS ---- */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const GOLD = 'rgba(201,168,76,';
+  const COUNT = 60;
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 1.5 + 0.5,
+      a: Math.random() * 0.4 + 0.1
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = GOLD + p.a + ')';
+      ctx.fill();
+    });
+    // draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = GOLD + (0.06 * (1 - dist / 140)) + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---- NAVBAR SCROLL ---- */
+(function() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+})();
+
+/* ---- INTERSECTION OBSERVER FADE-UP ---- */
+(function() {
+  const els = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el) { observer.observe(el); });
+})();
+
+/* ---- FAQ ACCORDION ---- */
+(function() {
+  const questions = document.querySelectorAll('.faq-q');
+  questions.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const answer = btn.nextElementSibling;
+      const isOpen = answer.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-a').forEach(function(a) { a.classList.remove('open'); });
+      document.querySelectorAll('.faq-q').forEach(function(q) { q.classList.remove('active'); });
+      if (!isOpen) {
+        answer.classList.add('open');
+        btn.classList.add('active');
+      }
+    });
+  });
+})();
+
+/* ---- EMAIL CAPTURE → TELEGRAM ---- */
+function submitEmail() {
+  var emailEl = document.getElementById('capture-email');
+  var email = emailEl ? emailEl.value.trim() : '';
+
+  // Validate
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailEl.style.borderColor = '#e03030';
+    emailEl.placeholder = 'Зөв имэйл оруулна уу';
+    setTimeout(function() {
+      emailEl.style.borderColor = 'var(--gold-border)';
+      emailEl.placeholder = 'tanii@email.com';
+    }, 2000);
+    return;
+  }
+
+  var BOT_TOKEN = '8049317732:AAE8_VcSXb0gv2SOJzirjZoDigwBOwnaGyA';
+  var CHAT_ID   = '8629796493';
+  var now       = new Date();
+  var timeStr   = now.getFullYear() + '/' + String(now.getMonth()+1).padStart(2,'0') + '/' + String(now.getDate()).padStart(2,'0') + ' · ' + now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+  var ua        = navigator.userAgent;
+  var platform  = /Android/i.test(ua) ? '📱 Android' : /iPhone|iPad/i.test(ua) ? '🍎 iOS' : '💻 Desktop';
+
+  var msg = '📧 *Шинэ имэйл бүртгэгдлээ!*\n\n'
+          + '✉️ ' + email + '\n'
+          + '🕐 ' + timeStr + '\n'
+          + platform + '\n'
+          + '🌐 ' + window.location.hostname;
+
+  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown' })
+  }).then(function() {
+    document.getElementById('email-form-wrap').style.display = 'none';
+    document.getElementById('email-success').style.display = 'block';
+  }).catch(function() {
+    // Алдаа гарсан ч success харуулна
+    document.getElementById('email-form-wrap').style.display = 'none';
+    document.getElementById('email-success').style.display = 'block';
+  });
+}
+
+// Enter товч дарахад submit хийх
+document.addEventListener('DOMContentLoaded', function() {
+  var emailEl = document.getElementById('capture-email');
+  if (emailEl) {
+    emailEl.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') submitEmail();
+    });
+  }
+});
+(function() {
+  var lvEl = document.getElementById('live-viewers');
+  if (!lvEl) return;
+
+  // localStorage-д хадгалагдсан тоог авах, эсвэл 8–18 random үүсгэх
+  var KEY = 'opc_viewers';
+  var stored = parseInt(localStorage.getItem(KEY) || '0');
+  var viewers = (stored >= 8 && stored <= 28) ? stored : (8 + Math.floor(Math.random() * 11));
+  // Шинэ хэрэглэгч орсон мэт +1 нэмэх (70% магадлал)
+  if (Math.random() < 0.7) viewers = Math.min(28, viewers + 1);
+  try { localStorage.setItem(KEY, viewers); } catch(e) {}
+
+  lvEl.textContent = viewers;
+
+  // 15–30 секунд тутам хэлбэлзэнэ
+  function fluctuate() {
+    var delta = Math.random() < 0.6 ? 1 : -1;
+    viewers = Math.max(8, Math.min(28, viewers + delta));
+    lvEl.textContent = viewers;
+    try { localStorage.setItem(KEY, viewers); } catch(e) {}
+    setTimeout(fluctuate, 15000 + Math.floor(Math.random() * 15000));
+  }
+  setTimeout(fluctuate, 10000 + Math.floor(Math.random() * 10000));
+})();
+
+/* ---- LIVE ACTIVITY POPUP ---- */
+(function() {
+  var activities = [
+    { name: 'Б. Мөнхзул орлого авлаа', detail: '₮890,000 · Affiliate орлого', time: '14 минутын өмнө · Улаанбаатар' },
+    { name: 'Д. Энхбаатар нэгдлээ', detail: 'Жилийн VIP эрх авсан', time: '38 минутын өмнө · Дархан' },
+    { name: 'Н. Батболд орлого авлаа', detail: '$312 · 8 referral link', time: '1 цагийн өмнө · Улаанбаатар' },
+    { name: 'С. Уянга нэгдлээ', detail: 'Сарын гишүүнчлэл', time: '2 цагийн өмнө · Эрдэнэт' },
+    { name: 'Т. Мөнхбаяр орлого авлаа', detail: '$1,100/сар · 6 сар болсон', time: '3 цагийн өмнө · Улаанбаатар' },
+    { name: 'Г. Оюунбаатар нэгдлээ', detail: 'Жилийн VIP эрх авсан', time: '4 цагийн өмнө · Улаанбаатар' },
+  ];
+  var popup = document.getElementById('live-popup');
+  if (!popup) return;
+  var idx = 0;
+
+  function showNext() {
+    var a = activities[idx % activities.length];
+    document.getElementById('popup-name').textContent = a.name;
+    document.getElementById('popup-detail').textContent = a.detail;
+    document.getElementById('popup-time').textContent = a.time;
+    popup.classList.add('show');
+    setTimeout(function() { popup.classList.remove('show'); }, 4000);
+    idx++;
+  }
+
+  // Show first after 3s, then every 8s
+  setTimeout(function() {
+    showNext();
+    setInterval(showNext, 8000);
+  }, 3000);
+})();
+
+/* ---- LIVE MEMBER COUNTER ---- */
+(function() {
+  var BASE = 753;          // Суурь тоо
+  var KEY  = 'opc_members';
+  var TS_KEY = 'opc_ts';
+
+  // Хадгалагдсан тоог авах — өдөр тутам +2~4 өсгөнө
+  var stored = parseInt(localStorage.getItem(KEY) || '0');
+  var ts      = parseInt(localStorage.getItem(TS_KEY) || '0');
+  var now     = Date.now();
+  var dayMs   = 86400000;
+
+  var current;
+  if (!stored || stored < BASE) {
+    current = BASE;
+  } else {
+    // Өнгөрсөн өдрүүдийн тоогоор нэмэх (өдөрт 2-4)
+    var daysPassed = Math.floor((now - ts) / dayMs);
+    current = stored + daysPassed * (2 + Math.floor(Math.random() * 3));
+  }
+
+  try {
+    localStorage.setItem(KEY, current);
+    localStorage.setItem(TS_KEY, now);
+  } catch(e) {}
+
+  // DOM элементүүдийг шинэчлэх
+  function setCounters(n) {
+    var el1 = document.getElementById('member-counter');
+    var el2 = document.getElementById('stat-counter');
+    if (el1) el1.textContent = n;
+    if (el2) el2.textContent = n;
+  }
+
+  // Анимейшн: суурь → одоогийн тоо
+  var animStart = Math.max(BASE - 15, BASE - 20);
+  var animEnd   = current;
+  var duration  = 1800;
+  var startTime = null;
+
+  function animateCount(ts2) {
+    if (!startTime) startTime = ts2;
+    var p = Math.min((ts2 - startTime) / duration, 1);
+    var ease = 1 - Math.pow(1 - p, 3);
+    setCounters(Math.floor(animStart + (animEnd - animStart) * ease));
+    if (p < 1) requestAnimationFrame(animateCount);
+    else setCounters(animEnd);
+  }
+
+  // Хуудас нээх бүрт нэг хүн нэмэгдсэн мэт (10% магадлал)
+  if (Math.random() < 0.1) {
+    current += 1;
+    try { localStorage.setItem(KEY, current); } catch(e) {}
+  }
+
+  // Scroll хийхэд эхлэх
+  var started = false;
+  function tryStart() {
+    if (started) return;
+    started = true;
+    requestAnimationFrame(animateCount);
+    // Мэдэгдлийн тоог ч шинэчлэх
+    var notice = document.querySelector('#hero .hero-trust + div strong:first-child');
+    // live popup-ын тоог шинэчлэх боломжтой
+  }
+
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { tryStart(); obs.disconnect(); } });
+  }, { threshold: 0.3 });
+
+  var el = document.getElementById('member-counter');
+  if (el) obs.observe(el);
+  else tryStart(); // fallback
+})();
+
+/* ---- STICKY MOBILE CTA ---- */
+(function() {
+  var sticky = document.getElementById('sticky-cta');
+  if (!sticky) return;
+  var shown = false;
+  window.addEventListener('scroll', function() {
+    var scrolled = window.scrollY > 400;
+    if (scrolled && !shown) {
+      sticky.classList.add('show');
+      shown = true;
+    } else if (!scrolled && shown) {
+      sticky.classList.remove('show');
+      shown = false;
+    }
+  });
+})();
+(function() {
+  // Target: April 30, 2026 23:59:59 Ulaanbaatar time (UTC+8)
+  var target = new Date('2026-04-30T23:59:59+08:00').getTime();
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var now = Date.now();
+    var diff = Math.max(0, target - now);
+    var days = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    var h = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    var m = Math.floor(diff / 60000);
+    diff %= 60000;
+    var s = Math.floor(diff / 1000);
+    var dEl = document.getElementById('cd-days');
+    if (dEl) dEl.textContent = pad(days);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
